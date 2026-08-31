@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Luka — Ilustradora</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Metal+Mania&family=Special+Elite&family=Caveat:wght@500;700&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --void: #0a0705;
+    --char: #150d0a;
+    --blood: #6e0f10;
+    --blood-bright: #b3221f;
+    --blood-deep: #3d0808;
+    --paper: #ddd0ac;
+    --paper-shadow: #c2b087;
+    --ink: #241a12;
+    --ink-soft: #4a3a28;
+    --bone: #cdbfa0;
+    --smoke: #7a6f60;
+    --line: rgba(179,34,31,0.35);
+  }
+
+  *{ box-sizing: border-box; }
+  html{ scroll-behavior: smooth; }
+
+  body{
+    margin:0;
+    background:
+      radial-gradient(ellipse 90% 50% at 50% -8%, rgba(110,15,16,0.5) 0%, transparent 55%),
+      radial-gradient(ellipse 70% 40% at 85% 30%, rgba(110,15,16,0.18) 0%, transparent 60%),
+      var(--void);
+    color: var(--bone);
+    font-family: 'EB Garamond', serif;
+    font-size: 18px;
+    line-height: 1.65;
+    overflow-x: hidden;
+  }
+
+  ::selection{ background: var(--blood-bright); color: #100807; }
+
+  .grain{
+    position: fixed; inset:0; pointer-events:none; z-index: 500;
+    opacity: 0.07; mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  .vignette{
+    position: fixed; inset:0; pointer-events:none; z-index: 400;
+    box-shadow: inset 0 0 20vw rgba(0,0,0,0.75);
+  }
+
+  h1, h2, h3{ margin:0; color: var(--bone); font-family: 'EB Garamond', serif; font-weight:600; }
+
+  .drip-title{
+    font-family: 'Metal Mania', cursive;
+    font-weight: 400;
+    color: var(--blood-bright);
+    text-shadow:
+      0 0 18px rgba(179,34,31,0.55),
+      0 2px 0 #3d0808,
+      0 6px 14px rgba(0,0,0,0.6);
+    letter-spacing: 0.02em;
+  }
+
+  .stamp{
+    display:inline-flex; align-items:center; gap:10px;
+    font-family: 'Special Elite', monospace;
+    color: var(--blood-bright);
+    font-size: 0.72rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    border: 1px solid var(--line);
+    padding: 5px 12px;
+    transform: rotate(-1deg);
+  }
+
+  a{ color: var(--blood-bright); }
+
+  /* ---------- nav ---------- */
+  nav{
+    position: sticky; top:0; z-index: 300;
+    display:flex; align-items:center; justify-content:space-between;
+    padding: 16px 6vw;
+    background: linear-gradient(180deg, rgba(10,7,5,0.97), rgba(10,7,5,0.85));
+    border-bottom: 1px solid var(--line);
+    backdrop-filter: blur(6px);
+  }
+  .brand{
+    font-family: 'Metal Mania', cursive;
+    font-size: 1.6rem;
+    color: var(--blood-bright);
+    letter-spacing: 0.02em;
+    text-shadow: 0 0 10px rgba(179,34,31,0.5);
+  }
+  .navlinks{ display:flex; gap: 30px; list-style:none; margin:0; padding:0; }
+  .navlinks a{
+    text-decoration:none; color: var(--smoke);
+    font-family: 'Special Elite', monospace; font-size:0.72rem; letter-spacing:0.1em; text-transform: uppercase;
+    padding: 6px 2px; border-bottom: 1px solid transparent;
+    transition: color 0.2s, border-color 0.2s;
+  }
+  .navlinks a:hover{ color: var(--blood-bright); border-color: var(--blood-bright); }
+  .navtoggle{ display:none; background:none; border:1px solid var(--line); color:var(--blood-bright); font-family:'Special Elite',monospace; padding:6px 12px; cursor:pointer; }
+
+  /* ---------- hero: dossier cover ---------- */
+  .hero{
+    position: relative;
+    padding: 100px 6vw 90px;
+    display:flex; flex-direction:column; align-items:center; text-align:center;
+    background:
+      radial-gradient(ellipse 60% 70% at 50% 20%, rgba(179,34,31,0.28), transparent 65%),
+      linear-gradient(180deg, #170e0b 0%, var(--void) 80%);
+    border-bottom: 1px solid var(--line);
+    overflow:hidden;
+  }
+  .hero::before{
+    content:"";
+    position:absolute; inset:0;
+    background-image: radial-gradient(2px 2px at 20% 30%, rgba(205,191,160,0.15), transparent),
+                       radial-gradient(1.5px 1.5px at 70% 60%, rgba(205,191,160,0.12), transparent),
+                       radial-gradient(1px 1px at 85% 20%, rgba(205,191,160,0.15), transparent);
+    background-size: 300px 300px;
+    opacity: 0.6;
+  }
+  .hero-content{ position:relative; max-width: 780px; }
+  .hero .stamp{ margin-bottom: 22px; }
+  .hero h1{ font-size: clamp(4rem, 12vw, 8rem); line-height: 0.9; }
+  .hero-sub{
+    font-family: 'Special Elite', monospace; font-size: 0.95rem; letter-spacing:0.12em;
+    color: var(--bone); text-transform: uppercase; margin-top: 14px;
+  }
+  .hero-text{
+    margin: 26px auto 0; max-width: 56ch; color: var(--smoke); font-size: 1.08rem;
+  }
+  .hero-actions{ margin-top: 34px; display:flex; gap:16px; justify-content:center; flex-wrap:wrap; }
+
+  .btn{
+    font-family:'Special Elite', monospace; font-size:0.75rem; letter-spacing:0.1em; text-transform:uppercase;
+    padding: 14px 28px; border: 1px solid var(--blood-bright);
+    color: var(--blood-bright); text-decoration:none; background: transparent;
+    cursor:pointer; transition: background 0.2s, color 0.2s;
+  }
+  .btn:hover{ background: var(--blood-bright); color: #100807; }
+  .btn.solid{ background: var(--blood); border-color: var(--blood-bright); color: var(--bone); }
+  .btn.solid:hover{ background: var(--blood-bright); color: #100807; }
+
+  /* ---------- sections generic ---------- */
+  section{ max-width: 1180px; margin: 0 auto; padding: 80px 6vw; }
+  .section-head{ margin-bottom: 40px; max-width: 62ch; }
+  .section-head h2{ font-size: clamp(1.9rem, 3.6vw, 2.6rem); margin-top:12px; }
+  .section-head p{ color: var(--smoke); margin-top: 12px; }
+
+  hr.divider{
+    border:none; height:1px;
+    background: linear-gradient(90deg, transparent, var(--blood-bright), transparent);
+    max-width: 1180px; margin: 0 auto; opacity: 0.5;
+  }
+
+  /* ---------- about / journal page ---------- */
+  .journal{
+    display:grid; grid-template-columns: 1.1fr 0.9fr; gap: 46px; align-items:start;
+  }
+  .journal-page{
+    background:
+      radial-gradient(circle at 15% 85%, rgba(138,111,69,0.35), transparent 40%),
+      radial-gradient(circle at 90% 15%, rgba(138,111,69,0.25), transparent 45%),
+      var(--paper);
+    color: var(--ink);
+    padding: 42px 40px;
+    clip-path: polygon(0% 1%, 3% 0%, 97% 0.5%, 100% 2%, 99.5% 98%, 96% 100%, 2% 99.3%, 0% 97%);
+    box-shadow: 0 20px 50px rgba(0,0,0,0.6);
+    position: relative;
+  }
+  .journal-page::after{
+    content:"";
+    position:absolute; inset:0;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    opacity: 0.06; mix-blend-mode: multiply; pointer-events:none;
+  }
+  .journal-hand{
+    font-family: 'Caveat', cursive; font-size: 1.5rem; line-height:1.4; color: var(--ink);
+  }
+  .journal-hand p + p{ margin-top: 14px; }
+  .journal-sig{ margin-top: 26px; font-size: 1.7rem; text-align:right; color: var(--blood); }
+
+  .dossier-facts{ display:flex; flex-direction:column; }
+  .fact{
+    display:flex; justify-content:space-between; gap: 16px;
+    padding: 16px 4px; border-bottom: 1px solid var(--line);
+  }
+  .fact:first-child{ padding-top:0; }
+  .fact .k{ font-family:'Special Elite', monospace; font-size:0.75rem; letter-spacing:0.08em; text-transform:uppercase; color: var(--blood-bright); white-space:nowrap; }
+  .fact .v{ color: var(--smoke); text-align:right; }
+
+  /* ---------- portfolio / evidence files ---------- */
+  .filter-row{ display:flex; gap:10px; flex-wrap:wrap; margin-bottom: 34px; }
+  .filter-btn{
+    font-family: 'Special Elite', monospace; font-size:0.68rem; letter-spacing:0.08em; text-transform:uppercase;
+    padding: 9px 16px; border:1px solid var(--line); background: rgba(0,0,0,0.3);
+    color: var(--smoke); cursor:pointer; transition: all 0.2s;
+  }
+  .filter-btn:hover, .filter-btn.active{ border-color: var(--blood-bright); color: var(--blood-bright); }
+
+  .evidence-grid{
+    display:grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+    gap: 30px 26px;
+  }
+
+  .evidence{
+    background: var(--paper);
+    padding: 14px 14px 46px;
+    box-shadow: 0 14px 30px rgba(0,0,0,0.55);
+    position: relative;
+    transition: transform 0.25s ease;
+    cursor: pointer;
+  }
+  .evidence:nth-child(odd){ transform: rotate(-1.4deg); }
+  .evidence:nth-child(even){ transform: rotate(1.2deg); }
+  .evidence:hover{ transform: rotate(0deg) translateY(-6px); }
+
+  .evidence-pin{
+    position:absolute; top:-9px; left:50%; transform: translateX(-50%);
+    width:16px; height:16px; border-radius:50%;
+    background: radial-gradient(circle at 35% 30%, #d5453f, var(--blood-deep));
+    box-shadow: 0 3px 5px rgba(0,0,0,0.6);
+    z-index: 2;
+  }
+
+  .evidence-photo{
+    aspect-ratio: 4/5;
+    background: linear-gradient(160deg, #241a12, #0e0906);
+    display:flex; align-items:center; justify-content:center;
+    position: relative; overflow:hidden;
+  }
+  .evidence-photo svg{ width:46%; height:46%; opacity:0.8; }
+
+  .evidence-tag-cat{
+    position:absolute; top:8px; right:8px;
+    font-family:'Special Elite', monospace; font-size:0.6rem; letter-spacing:0.06em; text-transform:uppercase;
+    color: var(--blood-bright); border:1px solid rgba(179,34,31,0.6); padding: 2px 7px;
+    background: rgba(10,7,5,0.55);
+  }
+
+  .evidence-caption{
+    margin-top: 12px; text-align:center;
+    color: var(--ink); font-family:'Special Elite', monospace; font-size: 0.72rem; letter-spacing:0.03em;
+  }
+  .evidence-num{ color: var(--blood); font-size: 0.65rem; margin-top: 2px; display:block; }
+
+  .inventory-note{
+    margin-top: 34px; padding: 16px 20px;
+    border-left: 2px solid var(--blood-bright);
+    background: rgba(179,34,31,0.06);
+    color: var(--smoke); font-style: italic; font-size: 0.95rem;
+    max-width: 70ch;
+  }
+
+  /* ---------- skills / field report ---------- */
+  .report-panel{
+    background: var(--char);
+    border: 1px solid var(--line);
+    padding: 36px 40px;
+  }
+  .skills-grid{ display:grid; grid-template-columns: 1fr 1fr; gap: 22px 50px; }
+  .skill-top{
+    display:flex; justify-content:space-between;
+    font-family:'Special Elite', monospace; font-size:0.78rem; letter-spacing:0.03em; text-transform:uppercase;
+    margin-bottom:8px; color: var(--bone);
+  }
+  .skill-top .lvl{ color: var(--blood-bright); }
+  .bar-track{
+    height:8px; border:1px solid var(--line); background: rgba(0,0,0,0.4); position:relative;
+    background-image: repeating-linear-gradient(90deg, transparent 0 18px, rgba(179,34,31,0.15) 18px 19px);
+  }
+  .bar-fill{
+    height:100%; background: linear-gradient(90deg, var(--blood-deep), var(--blood-bright));
+    width:0%; transition: width 1.4s cubic-bezier(.2,.8,.2,1);
+  }
+
+  /* ---------- process / protocol ---------- */
+  .protocol{ display:flex; flex-direction:column; }
+  .step{
+    display:grid; grid-template-columns: 90px 1fr; gap: 22px;
+    padding: 24px 0; border-bottom: 1px solid var(--line);
+  }
+  .step:last-child{ border-bottom:none; }
+  .step-num{
+    font-family:'Special Elite', monospace; font-size:0.95rem; color: var(--blood-bright);
+  }
+  .step h3{ font-size:1.2rem; }
+  .step p{ color: var(--smoke); margin-top:6px; max-width: 60ch; }
+
+  /* ---------- contact / report ---------- */
+  .contact-wrap{ display:grid; grid-template-columns: 1fr 1fr; gap: 46px; align-items:start; }
+  .contact-card{ background: var(--char); border: 1px solid var(--line); padding: 34px; }
+  .contact-card p{ color: var(--smoke); }
+  .contact-list{ list-style:none; padding:0; margin: 22px 0 0; display:flex; flex-direction:column; gap:14px; }
+  .contact-list a{ text-decoration:none; display:flex; align-items:center; gap:10px; font-family:'Special Elite', monospace; font-size:0.8rem; color: var(--bone); }
+  .contact-list a:hover{ color: var(--blood-bright); }
+  .contact-list svg{ width:16px; height:16px; stroke: var(--blood-bright); }
+
+  form{ display:flex; flex-direction:column; gap:16px; }
+  label{ font-family:'Special Elite', monospace; font-size:0.7rem; letter-spacing:0.08em; text-transform:uppercase; color: var(--blood-bright); display:block; margin-bottom:6px; }
+  input, textarea{
+    width:100%; background: rgba(0,0,0,0.35); border:1px solid var(--line);
+    color: var(--bone); font-family:'EB Garamond', serif; font-size:1rem;
+    padding: 11px 12px;
+  }
+  input:focus, textarea:focus{ outline: 1px solid var(--blood-bright); outline-offset: 1px; }
+  textarea{ resize: vertical; min-height: 110px; }
+
+  footer{
+    text-align:center; padding: 44px 6vw 54px;
+    color: var(--smoke); font-family:'Special Elite', monospace; font-size:0.68rem; letter-spacing:0.08em; text-transform:uppercase;
+    border-top: 1px solid var(--line);
+  }
+
+  @media (prefers-reduced-motion: reduce){ *{ animation: none !important; transition: none !important; } }
+
+  @media (max-width: 880px){
+    .journal{ grid-template-columns: 1fr; }
+    .skills-grid{ grid-template-columns: 1fr; }
+    .contact-wrap{ grid-template-columns: 1fr; }
+    .navlinks{ display:none; }
+    .navtoggle{ display:inline-block; }
+    .navlinks.open{
+      display:flex; flex-direction:column; position:absolute; top:64px; left:0; right:0;
+      background: var(--void); padding: 20px 6vw; border-bottom:1px solid var(--line); gap:16px;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="grain"></div>
+<div class="vignette"></div>
+
+<nav>
+  <div class="brand">Luka</div>
+  <button class="navtoggle" id="navToggle" aria-expanded="false" aria-controls="navLinks">Menu</button>
+  <ul class="navlinks" id="navLinks">
+    <li><a href="#sobre">Diário</a></li>
+    <li><a href="#portfolio">Arquivo</a></li>
+    <li><a href="#habilidades">Relatório</a></li>
+    <li><a href="#processo">Protocolo</a></li>
+    <li><a href="#contato">Contato</a></li>
+  </ul>
+</nav>
+
+<!-- HERO — capa de dossiê -->
+<header class="hero">
+  <div class="hero-content">
+    <span class="stamp">Dossiê Nº 013 · Confidencial</span>
+    <h1 class="drip-title">LUKA</h1>
+    <div class="hero-sub">Ilustração de Horror &amp; Fantasia Sombria</div>
+    <p class="hero-text">Dou forma ao que deveria ficar só na imaginação. Personagens, criaturas e cenas nascidas de campanhas, livros e pesadelos alheios — registradas em traço, cor e um pouco de sangue.</p>
+    <div class="hero-actions">
+      <a href="#portfolio" class="btn solid">Abrir o Arquivo</a>
+      <a href="#contato" class="btn">Reportar Encomenda</a>
+    </div>
+  </div>
+</header>
+
+<!-- SOBRE — página de diário -->
+<section id="sobre">
+  <div class="section-head">
+    <span class="stamp">Registro pessoal</span>
+    <h2>Sobre a artista</h2>
+    <p>Uma página arrancada do caderno de campo.</p>
+  </div>
+
+  <div class="journal">
+    <div class="journal-page">
+      <div class="journal-hand">
+        <p>Comecei desenhando os monstros das minhas próprias mesas de RPG porque nenhuma referência pronta dava conta do que eu via na cabeça. De lá pra cá isso virou ofício.</p>
+        <p>Trabalho com narrativas de horror e fantasia sombria — campanhas, streamers, autores independentes — sempre tentando capturar não só a aparência de uma cena, mas o desconforto que ela devia causar.</p>
+        <p>Cada encomenda entra num arquivo. Cada arquivo, numa prancheta. E cada prancheta, num traço só meu.</p>
+      </div>
+      <div class="journal-sig">— L.</div>
+    </div>
+
+    <div class="report-panel">
+      <div class="dossier-facts">
+        <div class="fact"><span class="k">Formação</span><span class="v">Artes Visuais, autodidata em horror</span></div>
+        <div class="fact"><span class="k">Ferramenta</span><span class="v">Tablet gráfico &amp; Procreate</span></div>
+        <div class="fact"><span class="k">Idiomas</span><span class="v">Português, Inglês</span></div>
+        <div class="fact"><span class="k">Clientes frequentes</span><span class="v">Mestres de RPG, indies, streamers</span></div>
+        <div class="fact"><span class="k">Status do caso</span><span class="v">Em aberto</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- PORTFOLIO / ARQUIVO DE EVIDÊNCIAS -->
+<section id="portfolio">
+  <div class="section-head">
+    <span class="stamp">Prova material</span>
+    <h2>Arquivo de trabalhos</h2>
+    <p>Cada peça abaixo é uma evidência recolhida de algum caso — passe o cursor para ver do que se trata.</p>
+  </div>
+
+  <div class="filter-row">
+    <button class="filter-btn active" data-filter="all">Tudo</button>
+    <button class="filter-btn" data-filter="personagem">Personagens</button>
+    <button class="filter-btn" data-filter="cenario">Cenários</button>
+    <button class="filter-btn" data-filter="criatura">Criaturas</button>
+    <button class="filter-btn" data-filter="capa">Capas</button>
+  </div>
+
+  <div class="evidence-grid" id="evidenceGrid"></div>
+
+  <p class="inventory-note">Este arquivo está com placeholders — é só substituir cada foto pela sua arte real e ajustar categoria e legenda no código.</p>
+</section>
+
+<hr class="divider">
+
+<!-- HABILIDADES / RELATÓRIO DE CAMPO -->
+<section id="habilidades">
+  <div class="section-head">
+    <span class="stamp">Relatório de campo</span>
+    <h2>Habilidades</h2>
+    <p>Nível de domínio registrado por técnica.</p>
+  </div>
+  <div class="report-panel">
+    <div class="skills-grid" id="skillsGrid"></div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- PROCESSO / PROTOCOLO -->
+<section id="processo">
+  <div class="section-head">
+    <span class="stamp">Protocolo padrão</span>
+    <h2>Como funciona uma encomenda</h2>
+    <p>O caminho de uma ideia solta até a arte finalizada.</p>
+  </div>
+
+  <div class="report-panel protocol">
+    <div class="step">
+      <div class="step-num">CASO 01</div>
+      <div><h3>Abertura</h3><p>Você me conta quem é o personagem, o cenário ou a cena: referências, atmosfera, aquilo que não pode faltar.</p></div>
+    </div>
+    <div class="step">
+      <div class="step-num">CASO 02</div>
+      <div><h3>Esboço</h3><p>Envio um rascunho rápido para acertarmos pose, composição e enquadramento antes de qualquer detalhe.</p></div>
+    </div>
+    <div class="step">
+      <div class="step-num">CASO 03</div>
+      <div><h3>Cor &amp; atmosfera</h3><p>Com o esboço aprovado, entro em cor, luz e textura — é aqui que a peça ganha peso e clima.</p></div>
+    </div>
+    <div class="step">
+      <div class="step-num">CASO 04</div>
+      <div><h3>Encerramento</h3><p>Arquivo final em alta resolução, pronto para impressão, ficha digital ou capa.</p></div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- CONTATO -->
+<section id="contato">
+  <div class="section-head">
+    <span class="stamp">Canal de contato</span>
+    <h2>Reportar um caso</h2>
+    <p>Deixe seu relato ou fale direto pelas redes.</p>
+  </div>
+
+  <div class="contact-wrap">
+    <div class="contact-card">
+      <h3 style="font-size:1.15rem;">Formas de contato</h3>
+      <p>Respondo em até 2 dias. Para encomendas, informe o prazo o quanto antes.</p>
+      <ul class="contact-list">
+        <li><a href="mailto:contato@lukaarte.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="5" width="18" height="14" rx="1"/><path d="M3 6l9 7 9-7"/></svg> contato@lukaarte.com</a></li>
+        <li><a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="4" y="2" width="16" height="20" rx="2"/><circle cx="12" cy="18" r="1"/></svg> @lukaarte no Instagram</a></li>
+        <li><a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 4l16 8-16 8 4-8-4-8z"/></svg> Discord: luka#0000</a></li>
+      </ul>
+    </div>
+
+    <div class="contact-card">
+      <form id="contactForm">
+        <div>
+          <label for="nome">Seu nome</label>
+          <input type="text" id="nome" name="nome" required>
+        </div>
+        <div>
+          <label for="email">Seu e-mail</label>
+          <input type="email" id="email" name="email" required>
+        </div>
+        <div>
+          <label for="msg">Descreva sua encomenda</label>
+          <textarea id="msg" name="msg" required></textarea>
+        </div>
+        <button type="submit" class="btn solid" style="align-self:flex-start;">Enviar relatório</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>Luka — Ilustração de Horror &amp; Fantasia · Arquivo aberto desde sempre</footer>
+
+<script>
+  const navToggle = document.getElementById('navToggle');
+  const navLinks = document.getElementById('navLinks');
+  navToggle.addEventListener('click', () => {
+    const isOpen = navLinks.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', isOpen);
+  });
+  navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navLinks.classList.remove('open')));
+
+  const icons = {
+    personagem: `<path d="M12 3c-3 0-5 2.2-5 5.2 0 2.6 1.4 4.4 2.3 5.3-2.8.9-5.3 2.7-6 5.4-.2.7.3 1.1 1 1.1h15.4c.7 0 1.2-.4 1-1.1-.7-2.7-3.2-4.5-6-5.4.9-.9 2.3-2.7 2.3-5.3C17 5.2 15 3 12 3z"/>`,
+    cenario: `<path d="M3 18l5-7 4 5 3-4 6 6H3z"/><circle cx="8" cy="7" r="2"/>`,
+    criatura: `<path d="M12 4c-2 0-3 1.6-3 3.2 0 1 .4 1.7.9 2.3C7 10.4 4 12.6 4 16.5c0 1.7 1.5 2.5 3 2 .4 1 1.4 1.5 2.4 1.2.6.6 1.6.9 2.6.9s2-.3 2.6-.9c1 .3 2-.2 2.4-1.2 1.5.5 3-.3 3-2 0-3.9-3-6.1-5.9-7C14.6 8.9 15 8.2 15 7.2 15 5.6 14 4 12 4z"/>`,
+    capa: `<rect x="5" y="3" width="14" height="18" rx="1"/><path d="M9 3v18M12 8h4M12 12h4"/>`
+  };
+  const catLabel = { personagem:'Personagem', cenario:'Cenário', criatura:'Criatura', capa:'Capa' };
+
+  const items = [
+    { title:'Retrato — A Órfã do Vale', type:'personagem', code:'004' },
+    { title:'Concept — O Cronista Cego', type:'personagem', code:'011' },
+    { title:'Cena — Vila Abandonada', type:'cenario', code:'022' },
+    { title:'Registro — Criatura das Brumas', type:'criatura', code:'007' },
+    { title:'Capa — Crônicas do Vale Cinza', type:'capa', code:'001' },
+    { title:'Retrato — O Necromante Renegado', type:'personagem', code:'015' },
+    { title:'Cena — Ruínas Submersas', type:'cenario', code:'019' },
+    { title:'Registro — Entidade Jovem', type:'criatura', code:'009' },
+    { title:'Concept — A Ladina das Sombras', type:'personagem', code:'013' },
+  ];
+
+  const grid = document.getElementById('evidenceGrid');
+  function renderItems(filter){
+    grid.innerHTML = '';
+    items
+      .filter(it => filter === 'all' || it.type === filter)
+      .forEach(it => {
+        const el = document.createElement('div');
+        el.className = 'evidence';
+        el.innerHTML = `
+          <div class="evidence-pin"></div>
+          <div class="evidence-photo">
+            <span class="evidence-tag-cat">${catLabel[it.type]}</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="#b3221f" stroke-width="1.2">${icons[it.type]}</svg>
+          </div>
+          <div class="evidence-caption">${it.title}<span class="evidence-num">ARQUIVO Nº ${it.code}</span></div>`;
+        grid.appendChild(el);
+      });
+  }
+  renderItems('all');
+
+  document.querySelectorAll('.filter-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderItems(btn.dataset.filter);
+    });
+  });
+
+  const skills = [
+    { name:'Character Design', level:5 },
+    { name:'Colorização & Luz', level:4 },
+    { name:'Concept Art', level:5 },
+    { name:'Anatomia & Pose', level:4 },
+    { name:'Atmosfera de Horror', level:5 },
+    { name:'Ilustração de capa', level:4 },
+  ];
+  const skillsGrid = document.getElementById('skillsGrid');
+  skills.forEach(s => {
+    const el = document.createElement('div');
+    el.className = 'skill';
+    el.innerHTML = `
+      <div class="skill-top"><span>${s.name}</span><span class="lvl">${s.level}/5</span></div>
+      <div class="bar-track"><div class="bar-fill" data-level="${s.level}"></div></div>`;
+    skillsGrid.appendChild(el);
+  });
+
+  const bars = document.querySelectorAll('.bar-fill');
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if(entry.isIntersecting){
+        const el = entry.target;
+        el.style.width = (el.dataset.level / 5 * 100) + '%';
+        io.unobserve(el);
+      }
+    });
+  }, { threshold: 0.4 });
+  bars.forEach(b => io.observe(b));
+
+  document.getElementById('contactForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    const btn = this.querySelector('button');
+    const original = btn.textContent;
+    btn.textContent = 'Relatório enviado ✦';
+    btn.disabled = true;
+    setTimeout(() => { btn.textContent = original; btn.disabled = false; this.reset(); }, 2200);
+  });
+</script>
+
+</body>
+</html>
